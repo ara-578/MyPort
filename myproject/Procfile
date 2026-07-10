@@ -1,0 +1,1 @@
+web: gunicorn Arathi S B Portfolio.wsgi
