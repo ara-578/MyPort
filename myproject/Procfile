@@ -1,1 +1,1 @@
-web: gunicorn Arathi S B Portfolio.wsgi
+web: gunicorn myproject.wsgi:application
