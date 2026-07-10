@@ -1,0 +1,1157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Arathi S B — AI & Data Science Intern | Django Developer | Front-End Developer. Portfolio showcasing AI projects, ML skills, and web development work." />
+  <meta name="keywords" content="Arathi S B, AI intern, data science, machine learning, Django developer, portfolio" />
+  <meta name="author" content="Arathi S B" />
+  <meta name="theme-color" content="#0A0A0A" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Arathi S B — AI & Data Science Portfolio" />
+  <meta property="og:description" content="AI Developer | Django Developer | Front-End Developer" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="{% static 'ASB prof img.png' %}" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Arathi S B — AI & Data Science Portfolio" />
+  <meta name="twitter:description" content="AI Developer | Django Developer | Front-End Developer" />
+
+  <title>Arathi S B — AI & Data Science Portfolio</title>
+
+  <!-- Preconnect for fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+  <!-- Font Awesome (required for the social icons used in the hero and footer) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!--
+    Django usage (already wired up below):
+    {% load static %} is at the top of this file, and the stylesheet is
+    loaded with {% static 'css/portfolio.css' %}.
+    Place this file at: <app>/templates/.../index.html
+    Place the CSS at:   <app>/static/css/portfolio.css
+  -->
+  <link rel="stylesheet" href="{% static 'css/portfolio.css' %}" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🤖</text></svg>" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ══════════════════════════════════
+     LOADING SCREEN
+══════════════════════════════════ -->
+<div id="loader" role="status" aria-label="Loading portfolio">
+  <div class="loader-logo">
+    <div class="loader-ring loader-ring-1"></div>
+    <div class="loader-ring loader-ring-2"></div>
+    <div class="loader-ring loader-ring-3"></div>
+    <div class="loader-icon">ASB</div>
+  </div>
+  <div class="loader-text">Initializing Portfolio</div>
+  <div class="loader-bar">
+    <div class="loader-bar-fill"></div>
+  </div>
+</div>
+
+<!-- Cursor glow (desktop only, see CSS) -->
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- Background orbs -->
+<div class="bg-canvas" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Particle canvas -->
+<canvas id="particleCanvas" aria-hidden="true"
+        style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.4;"></canvas>
+
+<!-- Mobile nav backdrop (click to close) -->
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<!-- ══════════════════════════════════
+     NAVIGATION
+══════════════════════════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#hero" class="nav-brand">ARATHI S B</a>
+
+  <ul class="nav-links" id="navLinks" role="list">
+    <li><a href="#about"        class="nav-link">About</a></li>
+    <li><a href="#skills"       class="nav-link">Skills</a></li>
+    <li><a href="#projects"     class="nav-link">Projects</a></li>
+    <li><a href="#experience"   class="nav-link">Experience</a></li>
+    <li><a href="#education"    class="nav-link">Education</a></li>
+    <li><a href="#achievements" class="nav-link">Achievements</a></li>
+    <li><a href="#contact"      class="nav-cta nav-link">Contact</a></li>
+  </ul>
+
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main id="main-content">
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section id="hero" aria-label="Introduction">
+
+  <div class="hero-content">
+    <div class="hero-greeting">👋 Hi there, I'm</div>
+
+    <h1 class="hero-name">
+      Arathi <span>S B</span>
+    </h1>
+
+    <p class="hero-role">Artificial Intelligence &amp; Data Science Intern</p>
+
+    <div class="hero-typewriter-wrap" aria-live="polite">
+      <span class="hero-typewriter" id="typewriter"></span>
+    </div>
+
+    <p class="hero-bio">
+      Aspiring AI &amp; Data Science engineer with a passion for building intelligent,
+      data-driven products. Skilled in building machine learning models, developing scalable
+      Django applications, creating interactive dashboards, and transforming complex data into
+      meaningful insights through end-to-end software development.
+    </p>
+
+    <!-- Social icons (home page) -->
+    <div class="social-icons social-icons-sm" aria-label="Social links">
+      <a href="https://github.com/ara-578" target="_blank" rel="noopener" aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/arathisb574" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin"></i>
+      </a>
+      <a href="mailto:arathisb574@gmail.com" aria-label="Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+    </div>
+
+    <div class="hero-cta">
+      <!--
+        Django: point this at your resume file, e.g.
+        href="{% static 'docs/arathi_resume.pdf' %}"
+        (a real file must exist at that static path or the download will 404)
+      -->
+      <a href="{% static 'docs/arathi_resume.pdf' %}" class="btn btn-primary" id="resumeBtn" download aria-label="Download Resume">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+             viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+        </svg>
+        Download Resume
+      </a>
+      <a href="#projects" class="btn btn-ghost">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+             viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <path d="M8 21h8M12 17v4"/>
+        </svg>
+        View Projects
+      </a>
+      <a href="#contact" class="btn btn-outline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+             viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        Contact Me
+      </a>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <!--
+      Photo: Django -> src="{% static 'ASB prof img.png' %}"
+      Rename the file to remove the space (e.g. asb-profile.png) if possible —
+      spaces in static filenames work but are best avoided.
+      A neutral placeholder color shows behind the image while it loads,
+      and onerror swaps in an initials avatar if the file is missing.
+    -->
+    <div class="profile-frame">
+      <img
+          src="{% static 'ASB prof img.png' %}"
+          alt="Portrait of Arathi S B"
+          class="profile-img"
+          id="profileImg"
+          width="340" height="340"
+          loading="eager"
+          decoding="async"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 340 340%27><rect width=%27340%27 height=%27340%27 fill=%27%23141420%27/><text x=%2750%25%27 y=%2755%25%27 font-size=%27120%27 fill=%27%234F8EF7%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27700%27>A</text></svg>'"
+      />
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════
+     ABOUT
+══════════════════════════════════ -->
+<section id="about" aria-labelledby="about-title">
+  <div class="section-header reveal">
+    <div class="section-label">Get to Know Me</div>
+    <h2 class="section-title" id="about-title">About <span>Me</span></h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text reveal reveal-left">
+      <p>
+        Hi, I'm <strong>Arathi S B</strong>, a passionate <strong>Final year B.E Computer Science Engineering student</strong> and aspiring
+        <strong>AI &amp; Data Science Engineer</strong> with a strong interest in
+        <strong>Machine Learning</strong>, <strong>Deep Learning</strong>,
+        <strong>Python Full Stack Development</strong>, and
+        <strong>Data Analytics</strong>. I enjoy building intelligent web applications,
+        developing AI-powered solutions, and creating interactive dashboards using
+        <strong>Python</strong>, <strong>Django</strong>, <strong>SQL</strong>,
+        <strong>Power BI</strong>, <strong>Tableau</strong>, &amp;
+        <strong>Microsoft Excel</strong>.
+      </p>
+      <p>
+        I am a continuous learner who is passionate about solving real-world problems
+        through technology. My goal is to build innovative, scalable, and user-centric
+        solutions while continuously expanding my knowledge in software development,
+        artificial intelligence, and data-driven technologies.
+      </p>
+
+      <div class="about-tags">
+        <span class="about-tag">Python</span>
+        <span class="about-tag">HTML</span>
+        <span class="about-tag">CSS</span>
+        <span class="about-tag">JavaScript</span>
+        <span class="about-tag">MySQL</span>
+        <span class="about-tag">Django</span>
+        <span class="about-tag">Machine Learning</span>
+        <span class="about-tag">Data Analysis</span>
+        <span class="about-tag">Deep Learning</span>
+        <span class="about-tag">Tableau</span>
+        <span class="about-tag">Power BI</span>
+      </div>
+    </div>
+
+    <div class="about-stats">
+      <div class="stat-card reveal stagger-1">
+        <div class="stat-number" data-count="6">0</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div class="stat-card reveal stagger-2">
+        <div class="stat-number" data-count="8">0</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat-card reveal stagger-3">
+        <div class="stat-number" data-count="15">0</div>
+        <div class="stat-label">Technologies</div>
+      </div>
+      <div class="stat-card reveal stagger-4">
+        <div class="stat-number" data-count="9">0</div>
+        <div class="stat-label">CGPA (out of 10)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SKILLS
+══════════════════════════════════ -->
+<section id="skills" aria-labelledby="skills-title">
+  <div class="section-header reveal">
+    <div class="section-label">What I Work With</div>
+    <h2 class="section-title" id="skills-title">Technical <span>Skills</span></h2>
+    <p class="section-subtitle">A curated toolkit built through internships, projects, and continuous self-study.</p>
+  </div>
+
+  <div class="skills-grid">
+    <!-- Programming -->
+    <div class="skill-category reveal stagger-1">
+      <div class="skill-cat-icon cat-blue">💻</div>
+      <div class="skill-cat-title">Programming</div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">Python <span>90%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-blue" data-width="90"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">JavaScript <span>72%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-blue" data-width="72"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">Java <span>55%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-blue" data-width="55"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">SQL / SQLite <span>78%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-blue" data-width="78"></div></div>
+      </div>
+    </div>
+
+    <!-- Web Development -->
+    <div class="skill-category reveal stagger-2">
+      <div class="skill-cat-icon cat-purple">🌐</div>
+      <div class="skill-cat-title">Web Development</div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">HTML5 / CSS3 <span>88%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-purple" data-width="88"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">Django <span>80%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-purple" data-width="80"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">Figma / UI Design <span>75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-purple" data-width="75"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">Responsive Design <span>85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-purple" data-width="85"></div></div>
+      </div>
+    </div>
+
+    <!-- AI & Data Science -->
+    <div class="skill-category reveal stagger-3">
+      <div class="skill-cat-icon cat-cyan">🤖</div>
+      <div class="skill-cat-title">AI &amp; Data Science</div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">Machine Learning <span>82%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-cyan" data-width="82"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">Data Analysis (Pandas/NumPy) <span>85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-cyan" data-width="85"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">Computer Vision (OpenCV) <span>70%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-cyan" data-width="70"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">Power BI / Tableau <span>68%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-cyan" data-width="68"></div></div>
+      </div>
+    </div>
+
+    <!-- Tools & Platforms -->
+    <div class="skill-category reveal stagger-4">
+      <div class="skill-cat-icon cat-pink">🛠️</div>
+      <div class="skill-cat-title">Tools &amp; Platforms</div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">Git &amp; GitHub <span>83%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-pink" data-width="83"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">UiPath RPA <span>72%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-pink" data-width="72"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">ServiceNow <span>65%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-pink" data-width="65"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label">MS Excel / Sheets <span>78%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-pink" data-width="78"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PROJECTS
+══════════════════════════════════ -->
+<section id="projects" aria-labelledby="projects-title">
+  <div class="section-header reveal">
+    <div class="section-label">What I've Built</div>
+    <h2 class="section-title" id="projects-title">Featured <span>Projects</span></h2>
+    <p class="section-subtitle">A selection of academic, internship, and personal projects across AI, automation, and web development.</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- Lifyn AI -->
+    <article class="project-card reveal stagger-1">
+      <div class="project-card-banner banner-ai">🧠
+        <span class="project-featured-badge">Featured</span>
+      </div>
+      <div class="project-body">
+        <div class="project-type">AI / Multimodal</div>
+        <h3 class="project-title">Lifyn AI — Early Health Insights</h3>
+        <p class="project-desc">
+          An AI-powered symptom checker chatbot that helps users better understand their health
+          by analyzing self-reported symptoms through natural, conversational interaction, and
+          returns preliminary insights with personalized guidance.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">NLP</span>
+          <span class="project-tag">Multimodal</span>
+          <span class="project-tag">Tensorflow</span>
+          <span class="project-tag">Django</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/ara-578" target="_blank" rel="noopener"
+             class="btn btn-ghost btn-sm">
+            <i class="fa-brands fa-github"></i>
+            GitHub
+          </a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+            Live Demo →
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Number Plate Detection -->
+    <article class="project-card reveal stagger-2">
+      <div class="project-card-banner banner-cv">📷</div>
+      <div class="project-body">
+        <div class="project-type">Computer Vision</div>
+        <h3 class="project-title">Number Plate Detection System</h3>
+        <p class="project-desc">
+          Automated vehicle number plate detection and OCR-based recognition using OpenCV and
+          image processing pipelines. Achieves real-time detection on standard hardware.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">OpenCV</span>
+          <span class="project-tag">OCR</span>
+          <span class="project-tag">Image Processing</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/ara-578" target="_blank" rel="noopener"
+             class="btn btn-ghost btn-sm">
+            <i class="fa-brands fa-github"></i>
+            GitHub
+          </a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+            Live Demo →
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ServiceNow -->
+    <article class="project-card reveal stagger-3">
+      <div class="project-card-banner banner-sn">⚙️</div>
+      <div class="project-body">
+        <div class="project-type">ServiceNow / Workflow</div>
+        <h3 class="project-title">Educational Org — ServiceNow</h3>
+        <p class="project-desc">
+          Implemented ServiceNow-based workflow automation to streamline service delivery and
+          ticket management for an educational organization, reducing resolution time by 40%.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">ServiceNow</span>
+          <span class="project-tag">Workflow</span>
+          <span class="project-tag">ITSM</span>
+          <span class="project-tag">Automation</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/ara-578" target="_blank" rel="noopener"
+             class="btn btn-ghost btn-sm">
+            <i class="fa-brands fa-github"></i>
+            GitHub
+          </a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+            View →
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- RPA -->
+    <article class="project-card reveal stagger-4">
+      <div class="project-card-banner banner-rpa">🤖</div>
+      <div class="project-body">
+        <div class="project-type">Automation / RPA</div>
+        <h3 class="project-title">Robotic Process Automation — UiPath</h3>
+        <p class="project-desc">
+          Designed automated workflows in UiPath to eliminate repetitive business processes,
+          improving operational efficiency and reducing manual errors across data entry tasks.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">UiPath</span>
+          <span class="project-tag">RPA</span>
+          <span class="project-tag">Workflow</span>
+          <span class="project-tag">Automation</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/ara-578" target="_blank" rel="noopener"
+             class="btn btn-ghost btn-sm">
+            <i class="fa-brands fa-github"></i>
+            GitHub
+          </a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+            View →
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Web Portfolio -->
+    <article class="project-card reveal stagger-5">
+      <div class="project-card-banner banner-web">🌐</div>
+      <div class="project-body">
+        <div class="project-type">Web Development</div>
+        <h3 class="project-title">Web Design &amp; Front-End Projects</h3>
+        <p class="project-desc">
+          Collection of responsive websites built during the Srishti Innovative internship.
+          Applied UI/UX best practices, Figma prototyping, and built clean HTML5/CSS3/JS interfaces.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">HTML5</span>
+          <span class="project-tag">CSS3</span>
+          <span class="project-tag">JavaScript</span>
+          <span class="project-tag">Figma</span>
+          <span class="project-tag">UI/UX</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/ara-578" target="_blank" rel="noopener"
+             class="btn btn-ghost btn-sm">
+            <i class="fa-brands fa-github"></i>
+            GitHub
+          </a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+            View →
+          </a>
+        </div>
+      </div>
+    </article>
+
+  </div><!-- /projects-grid -->
+</section>
+
+<!-- ══════════════════════════════════
+     EXPERIENCE
+══════════════════════════════════ -->
+<section id="experience" aria-labelledby="exp-title">
+  <div class="section-header reveal">
+    <div class="section-label">Work History</div>
+    <h2 class="section-title" id="exp-title">Professional <span>Experience</span></h2>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-node" aria-hidden="true"></div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div class="timeline-role">AI &amp; Data Science Intern</div>
+          <div class="timeline-period">2025 — Present · 6 Months</div>
+        </div>
+        <div class="timeline-company">🏢 Scope India, Technopark, Trivandrum</div>
+        <ul class="timeline-list">
+          <li>Built end-to-end ML pipelines: data collection, cleaning, feature engineering, model training, and evaluation.</li>
+          <li>Developed AI-driven solutions for real-world business problems using Python, Pandas, and Scikit-learn.</li>
+          <li>Performed exploratory data analysis and created interactive dashboards with Power BI and Matplotlib.</li>
+          <li>Implemented and fine-tuned classification and regression models; achieved measurable accuracy improvements.</li>
+          <li>Collaborated in agile sprints; presented findings and model insights to cross-functional stakeholders.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-node" aria-hidden="true"></div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div class="timeline-role">Web Design Intern</div>
+          <div class="timeline-period">July 2025 · 3 Weeks</div>
+        </div>
+        <div class="timeline-company">🏢 Srishti Innovative, Technopark, Trivandrum</div>
+        <ul class="timeline-list">
+          <li>Designed and developed responsive web pages following UI/UX best practices using HTML5, CSS3, and JavaScript.</li>
+          <li>Created wireframes and interactive prototypes in Figma; applied design principles to enhance user experience.</li>
+          <li>Collaborated with the development team to translate Figma designs into pixel-perfect front-end code.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-node" aria-hidden="true"></div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div class="timeline-role">Python Programming Intern</div>
+          <div class="timeline-period">Feb 2025 · 1 Week</div>
+        </div>
+        <div class="timeline-company">🏢 Srishti Innovative, Technopark, Trivandrum</div>
+        <ul class="timeline-list">
+          <li>Completed an intensive Python internship covering syntax, data structures, algorithms, and debugging.</li>
+          <li>Wrote clean, modular Python code and solved programming challenges under professional mentorship.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     EDUCATION
+══════════════════════════════════ -->
+<section id="education" aria-labelledby="edu-title">
+  <div class="section-header reveal">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title" id="edu-title">My <span>Education</span></h2>
+  </div>
+
+  <div class="edu-grid">
+
+    <div class="edu-card reveal stagger-1">
+      <div class="edu-year">2022 – 2026</div>
+      <div class="edu-degree">B.E. Computer Science &amp; Engineering</div>
+      <div class="edu-school">Narayanaguru College of Engineering<br>Anna University</div>
+      <div class="edu-grade">
+        <span>CGPA</span>
+        <span>9.2 / 10</span>
+      </div>
+    </div>
+
+    <div class="edu-card reveal stagger-2">
+      <div class="edu-year">2019 – 2021</div>
+      <div class="edu-degree">Higher Secondary Certificate (HSC)</div>
+      <div class="edu-school">St. Mary's Higher Secondary School<br>Melpalai</div>
+      <div class="edu-grade">
+        <span>Grade</span>
+        <span>91%</span>
+      </div>
+    </div>
+
+    <div class="edu-card reveal stagger-3">
+      <div class="edu-year">2018 – 2019</div>
+      <div class="edu-degree">Secondary School Leaving Certificate (SSLC)</div>
+      <div class="edu-school">St. Antony's Matriculation School<br>Kuracode</div>
+      <div class="edu-grade">
+        <span>Grade</span>
+        <span>90%</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     ACHIEVEMENTS
+══════════════════════════════════ -->
+<section id="achievements" aria-labelledby="ach-title">
+  <div class="section-header reveal">
+    <div class="section-label">Milestones &amp; Recognition</div>
+    <h2 class="section-title" id="ach-title">Achievements &amp; <span>Activities</span></h2>
+  </div>
+
+  <div class="achievements-layout">
+
+    <div class="ach-card reveal stagger-1">
+      <div class="ach-icon blue">🏆</div>
+      <div>
+        <div class="ach-title">Smart India Hackathon 2025</div>
+        <div class="ach-desc">Robotics &amp; Drones track — designed a Landslide Rescue Robot concept with autonomous navigation. One of 75+ participating teams.</div>
+        <div class="ach-badge">September 2025</div>
+      </div>
+    </div>
+
+    <div class="ach-card reveal stagger-2">
+      <div class="ach-icon purple">🩺</div>
+      <div>
+        <div class="ach-title">Smart India Hackathon 2024</div>
+        <div class="ach-desc">Proposed AI-Powered Wearable Health Monitoring Devices for continuous patient vitals tracking using embedded ML.</div>
+        <div class="ach-badge">September 2024</div>
+      </div>
+    </div>
+
+    <div class="ach-card reveal stagger-3">
+      <div class="ach-icon cyan">🌐</div>
+      <div>
+        <div class="ach-title">ICAEMS 2026 — International Conference</div>
+        <div class="ach-desc">Attended the International Conference on AI in Engineering Design, Processes &amp; Management for Sustainable Development.</div>
+        <div class="ach-badge">April 2026</div>
+      </div>
+    </div>
+
+    <div class="ach-card reveal stagger-4">
+      <div class="ach-icon pink">📜</div>
+      <div>
+        <div class="ach-title">Cambridge English Proficiency</div>
+        <div class="ach-desc">Certified English proficiency from Cambridge Assessment English, demonstrating strong communication and professional writing skills.</div>
+        <div class="ach-badge">Certification</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Certifications strip -->
+  <div class="certs-strip reveal">
+    <div class="certs-strip-title">Certifications</div>
+    <div class="certs-grid">
+      <div class="cert-pill"><div class="cert-dot"></div><div class="cert-name">Infosys — Data Analytics &amp; Data Ethics</div></div>
+      <div class="cert-pill"><div class="cert-dot"></div><div class="cert-name">IBM — Generative AI</div></div>
+      <div class="cert-pill"><div class="cert-dot"></div><div class="cert-name">ISRO — AI &amp; Geodata Analysis</div></div>
+      <div class="cert-pill"><div class="cert-dot"></div><div class="cert-name">TCS — Soft Skills</div></div>
+      <div class="cert-pill"><div class="cert-dot"></div><div class="cert-name">LinkedIn Learning — Generative AI</div></div>
+      <div class="cert-pill"><div class="cert-dot"></div><div class="cert-name">Udemy — Internet &amp; Web Development</div></div>
+      <div class="cert-pill"><div class="cert-dot"></div><div class="cert-name">Cambridge English Proficiency</div></div>
+      <div class="cert-pill"><div class="cert-dot"></div><div class="cert-name">Great Learning — Digital Marketing</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CONTACT
+══════════════════════════════════ -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="section-header reveal">
+    <div class="section-label">Let's Connect</div>
+    <h2 class="section-title" id="contact-title">Get In <span>Touch</span></h2>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal reveal-left">
+      <h3>Open to Opportunities</h3>
+      <p>
+        I'm actively looking for full-time roles, internships, and collaborative projects in
+        AI, Data Science, and Full-Stack development. Feel free to reach out — I respond within 24 hours.
+      </p>
+
+      <div class="contact-links">
+        <a href="https://github.com/ara-578" target="_blank" rel="noopener"
+           class="contact-link" aria-label="GitHub profile">
+          <div class="contact-link-icon cl-github">
+            <i class="fa-brands fa-github"></i>
+          </div>
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-value">github.com/ara-578</div>
+          </div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/arathisb574" target="_blank" rel="noopener"
+           class="contact-link" aria-label="LinkedIn profile">
+          <div class="contact-link-icon cl-linkedin">
+            <i class="fa-brands fa-linkedin" style="color:#0A66C2;"></i>
+          </div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">linkedin.com/in/arathisb574</div>
+          </div>
+        </a>
+
+        <a href="mailto:arathisb574@gmail.com" class="contact-link" aria-label="Send email">
+          <div class="contact-link-icon cl-email">
+            <i class="fa-solid fa-envelope" style="color:var(--neon-blue);"></i>
+          </div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">arathisb574@gmail.com</div>
+          </div>
+        </a>
+
+        <a href="tel:+919487887574" class="contact-link" aria-label="Call Arathi">
+          <div class="contact-link-icon cl-email">
+            <i class="fa-solid fa-phone" style="color:var(--neon-blue);"></i>
+          </div>
+          <div>
+            <div class="contact-link-label">Phone</div>
+            <div class="contact-link-value">+91 94878 87574</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <!--
+      Django: add {% csrf_token %} right after <form ...> below
+      and set action="{% url 'contact' %}" method="POST"
+      The JS at the bottom currently simulates a submit with setTimeout —
+      see the TODO comment near the bottom of the script to wire up the
+      real fetch() call to your Django view.
+    -->
+    <div class="contact-form reveal reveal-right">
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="first_name"
+                   placeholder="Jane" autocomplete="given-name" required />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="last_name"
+                   placeholder="Doe" autocomplete="family-name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email"
+                 placeholder="jane@company.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject"
+                 placeholder="Internship opportunity / Collaboration" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5"
+                    placeholder="Tell me about the opportunity or project..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-send" id="sendBtn">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Send Message
+        </button>
+        <div id="formMsg" role="status" style="margin-top:16px;font-size:13px;text-align:center;display:none;"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer class="footer">
+
+    <div class="footer-card">
+
+        <div class="glow-line"></div>
+
+        <h2 class="footer-logo">
+            Arathi <span>S B</span>
+        </h2>
+
+        <p class="footer-desc">
+            AI &amp; Data Science Engineer passionate about building intelligent,
+            scalable applications, interactive dashboards, and modern web
+            experiences powered by data.
+        </p>
+
+        <div class="social-icons">
+
+            <a href="https://github.com/ara-578" target="_blank" rel="noopener" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/arathisb574" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
+
+            <a href="mailto:arathisb574@gmail.com" aria-label="Email">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 Arathi S B | All Rights Reserved
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+/* ─── Utility ─────────────────────── */
+const $ = id => document.getElementById(id);
+const $$ = sel => document.querySelectorAll(sel);
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ─── Loading Screen ──────────────── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    $('loader').classList.add('hidden');
+  }, prefersReducedMotion ? 0 : 1400);
+});
+
+/* ─── Cursor Glow (skipped entirely on touch devices) ─────────────────── */
+const cursorGlow = $('cursorGlow');
+const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (hasFinePointer) {
+  document.addEventListener('mousemove', e => {
+    cursorGlow.style.left = e.clientX + 'px';
+    cursorGlow.style.top  = e.clientY + 'px';
+  });
+}
+
+/* ─── Particle Canvas (lighter particle count on small screens) ─────────────── */
+(function initParticles() {
+  const canvas = $('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let W, H;
+
+  const particleCount = () => (window.innerWidth < 700 ? 28 : 70);
+
+  const resize = () => {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  const colors = ['rgba(79,142,247,0.7)', 'rgba(155,92,246,0.7)', 'rgba(34,211,238,0.7)'];
+
+  const spawn = () => {
+    particles = [];
+    const count = particleCount();
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.5 + 0.4,
+        dx: (Math.random() - 0.5) * 0.4,
+        dy: (Math.random() - 0.5) * 0.4,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+  };
+  spawn();
+
+  if (!prefersReducedMotion) {
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        p.x += p.dx; p.y += p.dy;
+        if (p.x < 0 || p.x > W) p.dx *= -1;
+        if (p.y < 0 || p.y > H) p.dy *= -1;
+      });
+      requestAnimationFrame(draw);
+    };
+    draw();
+  }
+})();
+
+/* ─── Navbar scroll ───────────────── */
+const navbar = $('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+  updateActiveNav();
+}, { passive: true });
+
+/* ─── Mobile menu (hamburger + backdrop + escape key + resize reset) ─────────────────── */
+const hamburger   = $('hamburger');
+const navLinks    = $('navLinks');
+const navBackdrop = $('navBackdrop');
+
+function openMenu() {
+  hamburger.classList.add('open');
+  navLinks.classList.add('open');
+  navBackdrop.classList.add('open');
+  document.body.classList.add('nav-open');
+  hamburger.setAttribute('aria-expanded', 'true');
+}
+function closeMenu() {
+  hamburger.classList.remove('open');
+  navLinks.classList.remove('open');
+  navBackdrop.classList.remove('open');
+  document.body.classList.remove('nav-open');
+  hamburger.setAttribute('aria-expanded', 'false');
+}
+
+hamburger.addEventListener('click', () => {
+  const isOpen = hamburger.classList.contains('open');
+  isOpen ? closeMenu() : openMenu();
+});
+navBackdrop.addEventListener('click', closeMenu);
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+/* If the viewport is resized past the mobile breakpoint while the
+   drawer is open, close it so desktop nav isn't left in a broken state */
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 900) closeMenu();
+});
+
+/* ─── Active nav link ─────────────── */
+function updateActiveNav() {
+  const sections = $$('section[id]');
+  const scrollY = window.scrollY + 120;
+  sections.forEach(sec => {
+    const top = sec.offsetTop, h = sec.offsetHeight;
+    const link = document.querySelector(`.nav-link[href="#${sec.id}"]`);
+    if (link) link.classList.toggle('active', scrollY >= top && scrollY < top + h);
+  });
+}
+
+/* ─── Typewriter ──────────────────── */
+(function initTypewriter() {
+  const el = $('typewriter');
+  const phrases = ['AI Developer','Data Analyst','Data Scientist','Django Developer', 'Front-End Developer', 'Problem Solver', 'ML Engineer'];
+
+  if (prefersReducedMotion) {
+    el.textContent = phrases[0];
+    return;
+  }
+
+  let pIdx = 0, cIdx = 0, deleting = false;
+  const tick = () => {
+    const phrase = phrases[pIdx];
+    if (!deleting) {
+      el.textContent = phrase.slice(0, ++cIdx);
+      if (cIdx === phrase.length) {
+        deleting = true;
+        setTimeout(tick, 1800);
+        return;
+      }
+    } else {
+      el.textContent = phrase.slice(0, --cIdx);
+      if (cIdx === 0) {
+        deleting = false;
+        pIdx = (pIdx + 1) % phrases.length;
+      }
+    }
+    setTimeout(tick, deleting ? 55 : 95);
+  };
+  setTimeout(tick, 1200);
+})();
+
+/* ─── Scroll Reveal ───────────────── */
+(function initReveal() {
+  if (prefersReducedMotion) {
+    $$('.reveal, .reveal-left, .reveal-right').forEach(el => el.classList.add('visible'));
+    return;
+  }
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  $$('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
+})();
+
+/* ─── Counter Animation ───────────── */
+(function initCounters() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = +el.dataset.count;
+      if (prefersReducedMotion) { el.textContent = target; obs.unobserve(el); return; }
+      const duration = 1200;
+      const start = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target);
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(step);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  $$('[data-count]').forEach(el => obs.observe(el));
+})();
+
+/* ─── Skill Bars ──────────────────── */
+(function initSkillBars() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+      obs.unobserve(e.target);
+    });
+  }, { threshold: 0.3 });
+  $$('.skill-category').forEach(el => obs.observe(el));
+})();
+
+/* ─── Ripple on buttons ───────────── */
+$$('.btn').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    if (prefersReducedMotion) return;
+    const r = document.createElement('span');
+    r.classList.add('ripple');
+    const rect = btn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px;`;
+    btn.appendChild(r);
+    setTimeout(() => r.remove(), 700);
+  });
+});
+
+/* ─── Tilt on project cards (fine pointers only — avoids sticky
+       transforms on touch devices where mouseleave never fires) ───────── */
+if (hasFinePointer && !prefersReducedMotion) {
+  $$('.project-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const { left, top, width, height } = card.getBoundingClientRect();
+      const x = (e.clientX - left) / width  - 0.5;
+      const y = (e.clientY - top)  / height - 0.5;
+      card.style.transform = `translateY(-10px) rotateX(${-y*8}deg) rotateY(${x*8}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+      card.style.transition = 'transform 0.5s ease';
+      setTimeout(() => card.style.transition = '', 500);
+    });
+  });
+}
+
+/* ─── Contact form ────────────────── */
+$('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = $('sendBtn');
+  const msg = $('formMsg');
+  btn.disabled = true;
+  btn.innerHTML = '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Sending…';
+  setTimeout(() => {
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Message Sent!';
+    msg.style.display = 'block';
+    msg.style.color = 'var(--neon-cyan)';
+    msg.textContent = '✅ Thanks! I\'ll get back to you within 24 hours.';
+    this.reset();
+    setTimeout(() => {
+      btn.innerHTML = '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message';
+      msg.style.display = 'none';
+    }, 4000);
+  }, 1200);
+  /* TODO: Replace the setTimeout above with a real fetch() to your Django view:
+     const data = new FormData(this);
+     fetch('/contact/', {method:'POST', body: data, headers:{'X-CSRFToken': getCookie('csrftoken')}})
+       .then(r => r.json()).then(d => { ... });
+     Remember to add {% csrf_token %} inside the <form> and read the
+     cookie with a small getCookie() helper, or use fetch's credentials
+     option together with Django's CSRF_COOKIE_HTTPONLY = False.
+  */
+});
+</script>
+
+</body>
+</html>
