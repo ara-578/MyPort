@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-f9(ss^zmx)*1zvgmtmk2&uoio4486@-&1lkwt3xuvrj936*5g*
 DEBUG = False
 
 ALLOWED_HOSTS = [
-    "Arathi S B Portfolio.onrender.com",
+    "arathi-s-b-portfolio.onrender.com",
 ]
 
 
@@ -51,7 +51,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
-
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 ROOT_URLCONF = 'myproject.urls'
 
 TEMPLATES = [
