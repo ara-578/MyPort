@@ -1,0 +1,213 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Arathi S B</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#111827,#020617);
+    overflow:hidden;
+    position:relative;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:#2563eb;
+    border-radius:50%;
+    filter:blur(170px);
+    opacity:.35;
+    top:-120px;
+    left:-100px;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:#9333ea;
+    border-radius:50%;
+    filter:blur(170px);
+    opacity:.35;
+    bottom:-120px;
+    right:-100px;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    padding:45px;
+    border-radius:25px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:0 20px 60px rgba(0,0,0,.45);
+    color:white;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+    font-size:2.5rem;
+}
+
+.subtitle{
+    text-align:center;
+    color:#cbd5e1;
+    margin-bottom:35px;
+}
+
+.input-box{
+    margin-bottom:20px;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,.1);
+    color:white;
+    outline:none;
+    font-size:16px;
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#cbd5e1;
+}
+
+input:focus,
+textarea:focus{
+    border:1px solid #3b82f6;
+    background:rgba(255,255,255,.15);
+}
+
+textarea{
+    resize:none;
+    height:170px;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    background:linear-gradient(135deg,#3b82f6,#8b5cf6);
+    color:white;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px rgba(59,130,246,.4);
+}
+
+.back{
+    display:inline-block;
+    margin-top:25px;
+    text-decoration:none;
+    color:white;
+    padding:12px 25px;
+    border-radius:10px;
+    background:rgba(255,255,255,.1);
+    transition:.3s;
+}
+
+.back:hover{
+    background:#3b82f6;
+}
+
+@media(max-width:768px){
+
+.container{
+    padding:30px;
+}
+
+h1{
+    font-size:2rem;
+}
+
+}
+
+@media(max-width:480px){
+
+.container{
+    padding:25px;
+}
+
+h1{
+    font-size:1.7rem;
+}
+
+button{
+    font-size:16px;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>📬 Contact Me</h1>
+
+<p class="subtitle">
+Have a project, internship opportunity, or collaboration in mind? I'd love to hear from you.
+</p>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="input-box">
+<input type="text" name="name" placeholder="Your Name" required>
+</div>
+
+<div class="input-box">
+<input type="email" name="email" placeholder="Your Email" required>
+</div>
+
+<div class="input-box">
+<textarea name="message" placeholder="Write your message..." required></textarea>
+</div>
+
+<button type="submit">
+Send Message 🚀
+</button>
+
+</form>
+
+<a href="{% url 'home' %}" class="back">
+← Back to Portfolio
+</a>
+
+</div>
+
+</body>
+</html>

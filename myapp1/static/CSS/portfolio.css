@@ -1513,3 +1513,15 @@ section {
   .hero-greeting, .hero-name, .hero-role, .hero-typewriter-wrap,
   .hero-bio, .hero-cta, .hero-visual { opacity: 1; animation: none; }
 }
+
+
+.certs-grid a.cert-pill {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+}
+
+.certs-grid a.cert-pill:hover {
+    transform: translateY(-4px);
+}
