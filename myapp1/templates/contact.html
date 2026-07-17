@@ -180,9 +180,8 @@ button{
 <p class="subtitle">
 Have a project, internship opportunity, or collaboration in mind? I'd love to hear from you.
 </p>
-
-<form method="POST">
-
+<form method="POST" action="{% url 'contact_submit' %}">
+    {% csrf_token %}
 {% csrf_token %}
 
 <div class="input-box">

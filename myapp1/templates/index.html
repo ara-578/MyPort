@@ -38,6 +38,8 @@
     loaded with {% static 'css/portfolio.css' %}.
     Place this file at: <app>/templates/.../index.html
     Place the CSS at:   <app>/static/css/portfolio.css
+    NOTE: append the rules in css_additions.css (provided separately) to
+    portfolio.css so the new screenshot banners and footer spacing render.
   -->
   <link rel="stylesheet" href="{% static 'css/portfolio.css' %}" />
 
@@ -154,7 +156,7 @@
         href="{% static 'docs/arathi_resume.pdf' %}"
         (a real file must exist at that static path or the download will 404)
       -->
-      <a href="{% static 'https://drive.google.com/file/d/1y4-seDsgNHZbVuiNhNwDJomn2Szeua28/view?usp=sharing' %}" class="btn btn-primary" id="resumeBtn" download aria-label="Download Resume">
+      <a href="{% static 'Arathi_SB_Resume_.pdf' %}" class="btn btn-primary" id="resumeBtn" download aria-label="Download Resume">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
              viewBox="0 0 24 24" aria-hidden="true">
           <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
@@ -221,7 +223,7 @@
   <div class="about-grid">
     <div class="about-text reveal reveal-left">
       <p>
-        Hi, I'm <strong>Arathi S B</strong>, a passionate <strong>Final year B.E Computer Science Engineering graduate</strong> and aspiring
+        Hi, I'm <strong>Arathi S B</strong>, a passionate <strong> B.E Computer Science Engineering graduate</strong> and aspiring
         <strong>AI &amp; Data Science Engineer</strong> with a strong interest in
         <strong>Machine Learning</strong>, <strong>Deep Learning</strong>,
         <strong>Python Full Stack Development</strong>, and
@@ -247,9 +249,16 @@
         <span class="about-tag">Django</span>
         <span class="about-tag">Machine Learning</span>
         <span class="about-tag">Data Analysis</span>
+        <span class="about-tag">Tensorflow</span>
+        <span class="about-tag">Scikit</span>
+        <span class="about-tag">Pandas</span>
+        <span class="about-tag">NumPy</span>
+        <span class="about-tag">Matplotlib</span>
+        <span class="about-tag">Seaborn</span>
         <span class="about-tag">Deep Learning</span>
         <span class="about-tag">Tableau</span>
         <span class="about-tag">Power BI</span>
+         <span class="about-tag">MS Excel</span>
       </div>
     </div>
 
@@ -387,9 +396,19 @@
 
   <div class="projects-grid">
 
+    <!--
+      SCREENSHOTS: drop each project's screenshot into your app's static
+      folder as static/projects/<filename>.png (or .jpg). If a file is
+      missing, the onerror fallback below shows the original emoji + color
+      so nothing ever breaks.
+    -->
+
     <!-- Lifyn AI -->
     <article class="project-card reveal stagger-1">
-      <div class="project-card-banner banner-ai">🧠
+      <div class="project-card-banner banner-ai">
+        <img src="{% static 'projects/lifyn-ai.png' %}" alt="Lifyn AI project screenshot" class="project-screenshot"
+             loading="lazy" decoding="async"
+             onerror="this.remove();" />
         <span class="project-featured-badge">Featured</span>
       </div>
       <div class="project-body">
@@ -415,16 +434,17 @@
             <i class="fa-brands fa-github"></i>
             GitHub
           </a>
-          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-            Live Demo →
-          </a>
         </div>
       </div>
     </article>
 
     <!-- Number Plate Detection -->
     <article class="project-card reveal stagger-2">
-      <div class="project-card-banner banner-cv">📷</div>
+      <div class="project-card-banner banner-cv">
+        <img src="{% static 'projects/number-plate-detection.png' %}" alt="Number Plate Detection project screenshot" class="project-screenshot"
+             loading="lazy" decoding="async"
+             onerror="this.remove();" />
+      </div>
       <div class="project-body">
         <div class="project-type">Computer Vision</div>
         <h3 class="project-title">Number Plate Detection System</h3>
@@ -444,16 +464,17 @@
             <i class="fa-brands fa-github"></i>
             GitHub
           </a>
-          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-            Live Demo →
-          </a>
         </div>
       </div>
     </article>
 
     <!-- ServiceNow -->
     <article class="project-card reveal stagger-3">
-      <div class="project-card-banner banner-sn">⚙️</div>
+      <div class="project-card-banner banner-sn">
+        <img src="{% static 'projects/servicenow.png' %}" alt="ServiceNow workflow project screenshot" class="project-screenshot"
+             loading="lazy" decoding="async"
+             onerror="this.remove();" />
+      </div>
       <div class="project-body">
         <div class="project-type">ServiceNow / Workflow</div>
         <h3 class="project-title">Educational Org — ServiceNow</h3>
@@ -482,7 +503,11 @@
 
     <!-- RPA -->
     <article class="project-card reveal stagger-4">
-      <div class="project-card-banner banner-rpa">🤖</div>
+      <div class="project-card-banner banner-rpa">
+        <img src="{% static 'projects/rpa-uipath.png' %}" alt="RPA UiPath project screenshot" class="project-screenshot"
+             loading="lazy" decoding="async"
+             onerror="this.remove();" />
+      </div>
       <div class="project-body">
         <div class="project-type">Automation / RPA</div>
         <h3 class="project-title">Robotic Process Automation — UiPath</h3>
@@ -496,7 +521,7 @@
           <span class="project-tag">Workflow</span>
           <span class="project-tag">Automation</span>
         </div>
-        
+
         <div class="project-actions">
           <a href="https://github.com/ara-578" target="_blank" rel="noopener"
              class="btn btn-ghost btn-sm">
@@ -509,37 +534,45 @@
         </div>
       </div>
     </article>
-<article class="project-card reveal stagger-4">
-  <div class="project-card-banner banner-pbi">📊</div>
-  <div class="project-body">
-    <div class="project-type">Business Intelligence / Power BI</div>
-    <h3 class="project-title">Global Superstore Sales Dashboard</h3>
-    <p class="project-desc">
-      Developed an interactive Power BI dashboard using the Global Superstore dataset to analyze sales,
-      profit, customer segments, product categories, and regional performance. Created dynamic reports,
-      KPIs, slicers, and visualizations to identify business trends and support data-driven decision-making.
-    </p>
-    <div class="project-tags">
-      <span class="project-tag">Power BI</span>
-      <span class="project-tag">DAX</span>
-      <span class="project-tag">Power Query</span>
-      <span class="project-tag">Data Visualization</span>
-    </div>
-    <div class="project-actions">
-      <a href="https://github.com/ara-578" target="_blank" rel="noopener"
-         class="btn btn-ghost btn-sm">
-        <i class="fa-brands fa-github"></i>
-        GitHub
-      </a>
-      <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-        View →
-      </a>
-    </div>
-  </div>
-</article>
-    <!-- Web Portfolio -->
+    <article class="project-card reveal stagger-4">
+      <div class="project-card-banner banner-pbi">
+        <img src="{% static 'projects/global-superstore-dashboard.png' %}" alt="Global Superstore Sales Dashboard screenshot" class="project-screenshot"
+             loading="lazy" decoding="async"
+             onerror="this.remove();" />
+      </div>
+      <div class="project-body">
+        <div class="project-type">Business Intelligence / Power BI</div>
+        <h3 class="project-title">Global Superstore Sales Dashboard</h3>
+        <p class="project-desc">
+          Developed an interactive Power BI dashboard using the Global Superstore dataset to analyze sales,
+          profit, customer segments, product categories, and regional performance. Created dynamic reports,
+          KPIs, slicers, and visualizations to identify business trends and support data-driven decision-making.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">Power BI</span>
+          <span class="project-tag">DAX</span>
+          <span class="project-tag">Power Query</span>
+          <span class="project-tag">Data Visualization</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/ara-578" target="_blank" rel="noopener"
+             class="btn btn-ghost btn-sm">
+            <i class="fa-brands fa-github"></i>
+            GitHub
+          </a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+            View →
+          </a>
+        </div>
+      </div>
+    </article>
+    <!-- Customer Satisfaction Dashboard -->
     <article class="project-card reveal stagger-5">
-      <div class="project-card-banner banner-web">🌐</div>
+      <div class="project-card-banner banner-web">
+        <img src="{% static 'projects/customer-satisfaction-dashboard.png' %}" alt="Customer Satisfaction Dashboard screenshot" class="project-screenshot"
+             loading="lazy" decoding="async"
+             onerror="this.remove();" />
+      </div>
       <div class="project-body">
         <div class="project-type">Power BI Dashboard</div>
        <h3 class="project-title">Customer Satisfaction Dashboard – Power BI</h3>
@@ -568,61 +601,69 @@
         </div>
       </div>
     </article>
-<article class="project-card reveal stagger-5">
- <div class="project-card-banner banner-covid">📈</div>
-  <div class="project-body">
-    <div class="project-type">Data Analytics / Tableau</div>
-    <h3 class="project-title">COVID-19 Trend Analysis Dashboard</h3>
-    <p class="project-desc">
-      Designed an interactive Tableau dashboard to analyze global COVID-19 trends using confirmed cases,
-      recoveries, deaths, and vaccination data. Created dynamic dashboards, maps, KPIs, and time-series
-      visualizations to identify outbreak patterns, compare regional statistics, and provide meaningful
-      data-driven insights.
-    </p>
-    <div class="project-tags">
-      <span class="project-tag">Tableau</span>
-      <span class="project-tag">Data Visualization</span>
-      <span class="project-tag">Dashboard</span>
-    </div>
-    <div class="project-actions">
-      <a href="https://github.com/ara-578" target="_blank" rel="noopener"
-         class="btn btn-ghost btn-sm">
-        <i class="fa-brands fa-github"></i>
-        GitHub
-      </a>
-      <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-        View →
-      </a>
-    </div>
-  </div>
-</article>
-<article class="project-card reveal stagger-6">
-  <div class="project-card-banner banner-django">📝</div>
-  <div class="project-body">
-    <div class="project-type">Web Development / Django</div>
-    <h3 class="project-title">Task Manager (To-Do App)</h3>
-    <p class="project-desc">
-      Developed a responsive To-Do application using Django to help users efficiently organize and manage daily tasks. Implemented CRUD functionality, user authentication, task prioritization, due dates, and status tracking with a clean, intuitive interface for improved productivity.
-    </p>
-    <div class="project-tags">
-      <span class="project-tag">Django</span>
-      <span class="project-tag">Python</span>
-      <span class="project-tag">SQLite</span>
-      <span class="project-tag">HTML</span>
-      <span class="project-tag">CSS</span>
-    </div>
-    <div class="project-actions">
-      <a href="https://github.com/ara-578" target="_blank" rel="noopener"
-         class="btn btn-ghost btn-sm">
-        <i class="fa-brands fa-github"></i>
-        GitHub
-      </a>
-      <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-        View →
-      </a>
-    </div>
-  </div>
-</article>
+    <article class="project-card reveal stagger-5">
+      <div class="project-card-banner banner-covid">
+        <img src="{% static 'projects/covid19-trend-analysis.png' %}" alt="COVID-19 Trend Analysis Dashboard screenshot" class="project-screenshot"
+             loading="lazy" decoding="async"
+             onerror="this.remove();" />
+      </div>
+      <div class="project-body">
+        <div class="project-type">Data Analytics / Tableau</div>
+        <h3 class="project-title">COVID-19 Trend Analysis Dashboard</h3>
+        <p class="project-desc">
+          Designed an interactive Tableau dashboard to analyze global COVID-19 trends using confirmed cases,
+          recoveries, deaths, and vaccination data. Created dynamic dashboards, maps, KPIs, and time-series
+          visualizations to identify outbreak patterns, compare regional statistics, and provide meaningful
+          data-driven insights.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">Tableau</span>
+          <span class="project-tag">Data Visualization</span>
+          <span class="project-tag">Dashboard</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/ara-578" target="_blank" rel="noopener"
+             class="btn btn-ghost btn-sm">
+            <i class="fa-brands fa-github"></i>
+            GitHub
+          </a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+            View →
+          </a>
+        </div>
+      </div>
+    </article>
+    <article class="project-card reveal stagger-6">
+      <div class="project-card-banner banner-django">
+        <img src="{% static 'projects/task-manager-django.png' %}" alt="Task Manager To-Do App screenshot" class="project-screenshot"
+             loading="lazy" decoding="async"
+             onerror="this.remove();" />
+      </div>
+      <div class="project-body">
+        <div class="project-type">Web Development / Django</div>
+        <h3 class="project-title">Task Manager (To-Do App)</h3>
+        <p class="project-desc">
+          Developed a responsive To-Do application using Django to help users efficiently organize and manage daily tasks. Implemented CRUD functionality, user authentication, task prioritization, due dates, and status tracking with a clean, intuitive interface for improved productivity.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">Django</span>
+          <span class="project-tag">Python</span>
+          <span class="project-tag">SQLite</span>
+          <span class="project-tag">HTML</span>
+          <span class="project-tag">CSS</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/ara-578" target="_blank" rel="noopener"
+             class="btn btn-ghost btn-sm">
+            <i class="fa-brands fa-github"></i>
+            GitHub
+          </a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+            View →
+          </a>
+        </div>
+      </div>
+    </article>
   </div><!-- /projects-grid -->
 </section>
 
@@ -886,7 +927,7 @@
           </div>
         </a>
 
-        <a href="https://www.linkedin.com/in/arathisb574" target="_blank" rel="noopener"
+        <a href="https://www.linkedin.com/in/arathi-s-b" target="_blank" rel="noopener"
            class="contact-link" aria-label="LinkedIn profile">
           <div class="contact-link-icon cl-linkedin">
             <i class="fa-brands fa-linkedin" style="color:#0A66C2;"></i>
@@ -921,14 +962,15 @@
 
     <!-- Contact Form -->
     <!--
-      Django: add {% csrf_token %} right after <form ...> below
-      and set action="{% url 'contact' %}" method="POST"
-      The JS at the bottom currently simulates a submit with setTimeout —
-      see the TODO comment near the bottom of the script to wire up the
-      real fetch() call to your Django view.
+      Django: this form now POSTs for real to the 'contact_submit' view
+      (see views.py / urls.py provided separately), which saves the
+      message to the ContactMessage database table and emails a
+      notification to arathisb574@gmail.com. {% csrf_token %} is
+      required for the POST to be accepted.
     -->
     <div class="contact-form reveal reveal-right">
-      <form id="contactForm" novalidate>
+      <form id="contactForm" method="POST" action="{% url 'contact_submit' %}" novalidate>
+        {% csrf_token %}
         <div class="form-row">
           <div class="form-group">
             <label for="fname">First Name</label>
@@ -975,7 +1017,7 @@
 <!-- ══════════════════════════════════
      FOOTER
 ══════════════════════════════════ -->
-<footer class="footer">
+<footer class="footer" style="margin-top:100px;padding-top:40px;">
 
     <div class="footer-card">
 
@@ -1280,33 +1322,68 @@ if (hasFinePointer && !prefersReducedMotion) {
   });
 }
 
-/* ─── Contact form ────────────────── */
+/* ─── Contact form: real submission to Django (DB + email) ─────────────── */
+function getCookie(name) {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== '') {
+    const cookies = document.cookie.split(';');
+    for (let cookie of cookies) {
+      cookie = cookie.trim();
+      if (cookie.substring(0, name.length + 1) === (name + '=')) {
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
+
 $('contactForm').addEventListener('submit', function(e) {
   e.preventDefault();
+  const form = this;
   const btn = $('sendBtn');
   const msg = $('formMsg');
+
   btn.disabled = true;
   btn.innerHTML = '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Sending…';
-  setTimeout(() => {
-    btn.disabled = false;
-    btn.innerHTML = '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Message Sent!';
-    msg.style.display = 'block';
-    msg.style.color = 'var(--neon-cyan)';
-    msg.textContent = '✅ Thanks! I\'ll get back to you within 24 hours.';
-    this.reset();
-    setTimeout(() => {
+
+  const formData = new FormData(form);
+  // Prefer the CSRF cookie (works even if the hidden {% csrf_token %} input
+  // is somehow stripped), falling back to the input value.
+  const csrftoken = getCookie('csrftoken') || formData.get('csrfmiddlewaretoken');
+
+  fetch(form.action, {
+    method: 'POST',
+    body: formData,
+    headers: { 'X-CSRFToken': csrftoken },
+    credentials: 'same-origin'
+  })
+    .then(async (response) => {
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Something went wrong. Please try again.');
+      }
+      msg.style.display = 'block';
+      msg.style.color = 'var(--neon-cyan)';
+      msg.textContent = '✅ ' + (data.message || "Thanks! I'll get back to you within 24 hours.");
+      btn.innerHTML = '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Message Sent!';
+      form.reset();
+    })
+    .catch((err) => {
+      msg.style.display = 'block';
+      msg.style.color = '#ff5c5c';
+      msg.textContent = '⚠️ ' + err.message;
       btn.innerHTML = '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message';
-      msg.style.display = 'none';
-    }, 4000);
-  }, 1200);
-  /* TODO: Replace the setTimeout above with a real fetch() to your Django view:
-     const data = new FormData(this);
-     fetch('/contact/', {method:'POST', body: data, headers:{'X-CSRFToken': getCookie('csrftoken')}})
-       .then(r => r.json()).then(d => { ... });
-     Remember to add {% csrf_token %} inside the <form> and read the
-     cookie with a small getCookie() helper, or use fetch's credentials
-     option together with Django's CSRF_COOKIE_HTTPONLY = False.
-  */
+    })
+    .finally(() => {
+      btn.disabled = false;
+      setTimeout(() => {
+        if (!btn.disabled) {
+          btn.innerHTML = '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message';
+        }
+        msg.style.display = 'none';
+      }, 4000);
+    });
 });
 </script>
 

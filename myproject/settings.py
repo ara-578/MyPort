@@ -31,7 +31,35 @@ ALLOWED_HOSTS = [
     "arathi-s-b-portfolio.onrender.com",
 ]
 
+# Add these lines to your project's settings.py
+# This makes send_mail / EmailMessage actually deliver mail via Gmail's SMTP server.
 
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+# IMPORTANT: do NOT use your normal Gmail password here.
+# Generate a 16-character "App Password" instead:
+#   1. Turn on 2-Step Verification on the arathisb574@gmail.com account:
+#      https://myaccount.google.com/security
+#   2. Create an App Password: https://myaccount.google.com/apppasswords
+#      (choose app = "Mail", device = "Other" -> name it "Portfolio Site")
+#   3. Paste the 16-character password below (no spaces).
+#
+# In production (Render), set these as environment variables instead of
+# hardcoding them, and read them with os.environ.get(...).
+
+EMAIL_HOST_USER = 'arathisb574@gmail.com'
+EMAIL_HOST_PASSWORD = 'zrae kpvb hzjh wwkk'   # <-- replace this
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+# Recommended production version (reads from environment variables):
+#
+# import os
+# EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', 'arathisb574@gmail.com')
+# EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
+# DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 # Application definition
 
 INSTALLED_APPS = [

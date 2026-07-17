@@ -1525,3 +1525,54 @@ section {
 .certs-grid a.cert-pill:hover {
     transform: translateY(-4px);
 }
+
+
+
+
+
+/* ══════════════════════════════════
+   ADD THESE TO YOUR EXISTING portfolio.css
+   (append at the bottom, or merge into the matching rules if you
+   already have .project-card-banner / .footer defined)
+══════════════════════════════════ */
+
+/* Project card banner now holds a real screenshot image instead of
+   just a big emoji. Keeps the same height/rounded-top look as before,
+   the emoji classes (banner-ai, banner-cv, etc.) are kept as a
+   background-color fallback in case an image is missing. */
+.project-card-banner {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px; /* fallback emoji size if the image 404s */
+}
+
+.project-screenshot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-screenshot {
+  transform: scale(1.06);
+}
+
+/* Push the footer card further down the page, adding breathing
+   room after the Contact section */
+.footer {
+  margin-top: 100px;
+  padding-top: 40px;
+}
+
+@media (max-width: 700px) {
+  .footer {
+    margin-top: 60px;
+    padding-top: 24px;
+  }
+}
