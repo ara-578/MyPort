@@ -12,6 +12,10 @@ RECEIVING_EMAIL = "arathisb574@gmail.com"
 def index(request):
     return render(request, "index.html")
 
+# Resume page
+def resume(request):
+    return render(request, "resume.html")
+
 # Contact page (GET request)
 def contact(request):
     return render(request, "contact.html")

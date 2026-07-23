@@ -1,0 +1,475 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Arathi S B — AI & Data Science Intern. Resume and qualifications." />
+  <meta name="theme-color" content="#0A0A0A" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Arathi S B — Resume" />
+  <meta property="og:description" content="AI Developer | Django Developer | Front-End Developer Resume" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="{% static 'ASB prof img.png' %}" />
+
+  <title>Resume | Arathi S B</title>
+
+  <!-- Preconnect for fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="{% static 'css/portfolio.css' %}" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🤖</text></svg>" />
+
+  <style>
+    .resume-section {
+      padding: calc(var(--nav-h) + 40px) var(--section-pad-x) var(--section-pad-y);
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      position: relative;
+      z-index: 1;
+    }
+    .resume-header-wrap {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .resume-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: #fff;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    .resume-title span {
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .resume-subtitle {
+      color: #94A3B8;
+      max-width: 600px;
+      margin: 0 auto;
+      font-family: var(--font-body);
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+    }
+    .resume-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: var(--glass-blur);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+    }
+    .resume-card:hover {
+      box-shadow: var(--shadow-neon-blue);
+    }
+    .resume-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 15px;
+    }
+    .resume-filename {
+      font-family: var(--font-display);
+      font-weight: 500;
+      color: #E2E8F0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+    }
+    .resume-filename i {
+      color: var(--neon-blue);
+      font-size: 1.3rem;
+    }
+    .resume-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .pdf-container {
+      width: 100%;
+      height: 800px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #171721;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .pdf-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .mobile-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px 24px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1.5px dashed rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      gap: 20px;
+    }
+    .fallback-icon {
+      font-size: 3.5rem;
+      color: var(--neon-purple);
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: pulse 2s infinite ease-in-out;
+    }
+    .fallback-text h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: #FFF;
+      margin-bottom: 8px;
+    }
+    .fallback-text p {
+      color: #94A3B8;
+      font-size: 0.95rem;
+      max-width: 320px;
+    }
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-send {
+      background: var(--grad-primary);
+      box-shadow: var(--shadow-neon-purple);
+      border: none;
+      color: #fff;
+    }
+    .btn-send:hover {
+      background: linear-gradient(135deg, var(--neon-purple) 0%, var(--neon-blue) 100%);
+      box-shadow: var(--shadow-neon-blue);
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .pdf-container iframe {
+        display: none;
+      }
+      .pdf-container {
+        height: auto;
+        background: transparent;
+        border: none;
+      }
+      .mobile-fallback {
+        display: flex;
+      }
+      .resume-toolbar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .resume-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+      }
+      .resume-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- LOADING SCREEN -->
+<div id="loader" role="status" aria-label="Loading resume">
+  <div class="loader-logo">
+    <div class="loader-ring loader-ring-1"></div>
+    <div class="loader-ring loader-ring-2"></div>
+    <div class="loader-ring loader-ring-3"></div>
+    <div class="loader-icon">ASB</div>
+  </div>
+  <div class="loader-text">Loading Resume Page</div>
+  <div class="loader-bar">
+    <div class="loader-bar-fill"></div>
+  </div>
+</div>
+
+<!-- Cursor glow -->
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- Background orbs -->
+<div class="bg-canvas" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Particle canvas -->
+<canvas id="particleCanvas" aria-hidden="true"
+        style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.4;"></canvas>
+
+<!-- Mobile nav backdrop -->
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<!-- NAVIGATION -->
+<nav class="navbar scrolled" id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="{% url 'home' %}" class="nav-brand">ARATHI S B</a>
+
+  <ul class="nav-links" id="navLinks" role="list">
+    <li><a href="{% url 'home' %}#about"        class="nav-link">About</a></li>
+    <li><a href="{% url 'home' %}#skills"       class="nav-link">Skills</a></li>
+    <li><a href="{% url 'home' %}#projects"     class="nav-link">Projects</a></li>
+    <li><a href="{% url 'home' %}#experience"   class="nav-link">Experience</a></li>
+    <li><a href="{% url 'home' %}#education"    class="nav-link">Education</a></li>
+    <li><a href="{% url 'home' %}#achievements" class="nav-link">Achievements</a></li>
+    <li><a href="{% url 'resume' %}"            class="nav-link active">Resume</a></li>
+    <li><a href="{% url 'home' %}#contact"      class="nav-cta nav-link">Contact</a></li>
+  </ul>
+
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main id="main-content">
+
+  <section class="resume-section">
+    <div class="resume-header-wrap">
+      <h1 class="resume-title">My <span>Resume</span></h1>
+      <p class="resume-subtitle">
+        Below you can view and download my official curriculum vitae, showcasing my skills in Artificial Intelligence, Data Science, and Python/Django development.
+      </p>
+    </div>
+
+    <div class="resume-card">
+      <div class="resume-toolbar">
+        <div class="resume-filename">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>Arathi_SB_Resume_.pdf</span>
+        </div>
+        <div class="resume-actions">
+          <a href="{% url 'home' %}" class="btn btn-ghost btn-icon">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Home
+          </a>
+          <a href="{% static 'Arathi_SB_Resume_.pdf' %}" class="btn btn-send btn-icon" download>
+            <i class="fa-solid fa-download"></i>
+            Download PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="pdf-container">
+        <!-- PDF Embed iframe (hidden on mobile via CSS) -->
+        <iframe src="{% static 'Arathi_SB_Resume_.pdf' %}" title="Arathi S B Resume"></iframe>
+
+        <!-- Mobile Fallback Card (shown on mobile via CSS) -->
+        <div class="mobile-fallback">
+          <div class="fallback-icon">
+            <i class="fa-solid fa-file-pdf"></i>
+          </div>
+          <div class="fallback-text">
+            <h3>Document Preview</h3>
+            <p>PDF preview is not supported on mobile devices. Please download the document below to view it.</p>
+          </div>
+          <a href="{% static 'Arathi_SB_Resume_.pdf' %}" class="btn btn-send btn-icon" download style="width: auto; max-width: 250px;">
+            <i class="fa-solid fa-download"></i>
+            Download Resume PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" style="margin-top:100px;padding-top:40px;">
+  <div class="footer-content">
+    <a href="{% url 'home' %}" class="footer-logo">ARATHI S B</a>
+    
+    <div class="footer-socials">
+      <a href="https://github.com/ara-578" target="_blank" rel="noopener" aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/arathi-s-b-b0806730a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin"></i>
+      </a>
+      <a href="https://www.x.com/in/arathisb574" target="_blank" rel="noopener" aria-label="X">
+        <i class="fa-brands fa-x-twitter"></i>
+      </a>
+      <a href="https://www.instagram.com/__ar__athi__04?igsh=dTQyY2swaHBiZ3c2" target="_blank" rel="noopener" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="mailto:arathisb574@gmail.com" aria-label="Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+    </div>
+
+    <div class="footer-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'home' %}#about">About</a>
+      <a href="{% url 'home' %}#skills">Skills</a>
+      <a href="{% url 'home' %}#projects">Projects</a>
+      <a href="{% url 'resume' %}">Resume</a>
+      <a href="{% url 'home' %}#contact">Contact</a>
+    </div>
+
+    <p class="copyright">
+      © 2026 Arathi S B | All Rights Reserved
+    </p>
+  </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+/* ─── Utility ─────────────────────── */
+const $ = id => document.getElementById(id);
+const $$ = sel => document.querySelectorAll(sel);
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ─── Loading Screen ──────────────── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    $('loader').classList.add('hidden');
+  }, prefersReducedMotion ? 0 : 1000);
+});
+
+/* ─── Cursor Glow (desktop hover) ─────────────────── */
+const cursorGlow = $('cursorGlow');
+const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (hasFinePointer) {
+  document.addEventListener('mousemove', e => {
+    cursorGlow.style.left = e.clientX + 'px';
+    cursorGlow.style.top  = e.clientY + 'px';
+  });
+}
+
+/* ─── Particle Canvas ─────────────── */
+(function initParticles() {
+  const canvas = $('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let W, H;
+
+  const particleCount = () => (window.innerWidth < 700 ? 28 : 70);
+
+  const resize = () => {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  const colors = ['rgba(79,142,247,0.7)', 'rgba(155,92,246,0.7)', 'rgba(34,211,238,0.7)'];
+
+  const spawn = () => {
+    particles = [];
+    const count = particleCount();
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.5 + 0.4,
+        dx: (Math.random() - 0.5) * 0.4,
+        dy: (Math.random() - 0.5) * 0.4,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+  };
+  spawn();
+
+  if (!prefersReducedMotion) {
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        p.x += p.dx; p.y += p.dy;
+        if (p.x < 0 || p.x > W) p.dx *= -1;
+        if (p.y < 0 || p.y > H) p.dy *= -1;
+      });
+      requestAnimationFrame(draw);
+    };
+    draw();
+  }
+})();
+
+/* ─── Mobile hamburger menu ───────── */
+const hamburger   = $('hamburger');
+const navLinks    = $('navLinks');
+const navBackdrop = $('navBackdrop');
+
+function openMenu() {
+  hamburger.classList.add('open');
+  navLinks.classList.add('open');
+  navBackdrop.classList.add('open');
+  document.body.classList.add('nav-open');
+  hamburger.setAttribute('aria-expanded', 'true');
+}
+function closeMenu() {
+  hamburger.classList.remove('open');
+  navLinks.classList.remove('open');
+  navBackdrop.classList.remove('open');
+  document.body.classList.remove('nav-open');
+  hamburger.setAttribute('aria-expanded', 'false');
+}
+
+hamburger.addEventListener('click', () => {
+  const isOpen = hamburger.classList.contains('open');
+  isOpen ? closeMenu() : openMenu();
+});
+navBackdrop.addEventListener('click', closeMenu);
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 900) closeMenu();
+});
+
+/* ─── Ripple on buttons ───────────── */
+$$('.btn').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    if (prefersReducedMotion) return;
+    const r = document.createElement('span');
+    r.classList.add('ripple');
+    const rect = btn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px;`;
+    btn.appendChild(r);
+    setTimeout(() => r.remove(), 700);
+  });
+});
+</script>
+
+</body>
+</html>

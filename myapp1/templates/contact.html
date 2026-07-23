@@ -20,8 +20,9 @@ body{
     justify-content:center;
     align-items:center;
     background:linear-gradient(135deg,#0f172a,#111827,#020617);
-    overflow:hidden;
+    overflow-y:auto;
     position:relative;
+    padding:40px 0;
 }
 
 body::before{
@@ -182,14 +183,21 @@ Have a project, internship opportunity, or collaboration in mind? I'd love to he
 </p>
 <form method="POST" action="{% url 'contact_submit' %}">
     {% csrf_token %}
-{% csrf_token %}
 
 <div class="input-box">
-<input type="text" name="name" placeholder="Your Name" required>
+<input type="text" name="first_name" placeholder="First Name" required>
+</div>
+
+<div class="input-box">
+<input type="text" name="last_name" placeholder="Last Name (Optional)">
 </div>
 
 <div class="input-box">
 <input type="email" name="email" placeholder="Your Email" required>
+</div>
+
+<div class="input-box">
+<input type="text" name="subject" placeholder="Subject / Purpose" required>
 </div>
 
 <div class="input-box">
